@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import requests
 
@@ -6,7 +7,12 @@ st.set_page_config(page_title="Local AI CRM", page_icon="🗃️", layout="cente
 st.title("🗃️ Local AI CRM Query Engine")
 
 # Define your FastAPI backend URL
-API_URL = "http://127.0.0.1:8000/v1/chat/completions"
+API_HOST = os.getenv("LOCAL_AI_API_HOST", "127.0.0.1")
+API_PORT = os.getenv("LOCAL_AI_API_PORT", "8001")
+API_URL = os.getenv(
+    "LOCAL_AI_API_URL",
+    f"http://{API_HOST}:{API_PORT}/v1/chat/completions",
+)
 
 # Initialize session state to store chat history
 if "messages" not in st.session_state:

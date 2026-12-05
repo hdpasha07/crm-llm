@@ -61,10 +61,10 @@ Start Ollama, then run the API or dashboard as described below. The `model_expor
 Start the FastAPI server from the project directory:
 
 ```shell
-uvicorn api:app --reload
+python run_api.py
 ```
 
-The API is available at `http://127.0.0.1:8000`; interactive docs are at `http://127.0.0.1:8000/docs`. Send a JSON body such as `{"query":"What is the refund policy?"}` to `POST /extract`.
+The API defaults to `http://127.0.0.1:8001`; interactive docs are at `http://127.0.0.1:8001/docs`. Its OpenAI-compatible chat endpoint is `POST /v1/chat/completions`. Override the defaults with `LOCAL_AI_API_HOST` or `LOCAL_AI_API_PORT`.
 
 Start the Streamlit dashboard in a separate terminal:
 
